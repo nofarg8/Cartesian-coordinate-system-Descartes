@@ -149,6 +149,8 @@
   .opt.wrong .tag{background:var(--wrong);color:#fff}
   .opt:disabled{cursor:default}
   .opt.dim{opacity:.55}
+  .opt.sel{border-color:var(--frame);background:#fff8ea}
+  .opt.sel .tag{background:var(--frame);color:#fff}
 
   .fb{
     display:none;margin-top:14px;padding:13px 15px;border-radius:12px;font-size:15px;line-height:1.55;
@@ -235,7 +237,7 @@
   <header class="top">
     <span class="kicker">לומדת דקארט · פתיחה</span>
     <h1>מהריבוע התקול אל מערכת הצירים</h1>
-    <p class="sub">התנסות קצרה לפני שמתחילים. כוונו, גלו, וענו על שתי שאלות.</p>
+    <p class="sub">התנסות קצרה לפני שמתחילים. כוונו, גלו, וענו על שלוש שאלות.</p>
   </header>
 
   <div class="steps">
@@ -279,9 +281,17 @@
     <div class="concept" id="conceptA">בלי לדעת, עדן ואדם גילו עיקרון חשוב: כדי לתאר מיקום במדויק צריך <strong>שני מספרים</strong>, אחד לכל כיוון. לזוג המספרים הזה קוראים <strong>קואורדינטות</strong>.</div>
   </section>
 
-  <!-- ===================== שאלה 1 ===================== -->
-  <section class="card reveal" id="q1card">
+  <!-- ===================== שאלה 1 · רב-ברירה מרובת תשובות ===================== -->
+  <section class="card reveal" id="qmCard">
     <h2 class="q-title">שאלה 1</h2>
+    <p class="q-text">כיצד יוכלו עדן ואדם לכוון את המחשב בדיוק אל הריבוע הכהה? <strong>סמנו את כל הדרכים הנכונות</strong>.<br><span class="q-note">יש יותר מתשובה נכונה אחת - כל בחירה מקבלת משוב מיידי.</span></p>
+    <div class="opts" id="optsM"></div>
+    <div class="fb" id="fbM"></div>
+  </section>
+
+  <!-- ===================== שאלה 2 ===================== -->
+  <section class="card reveal" id="q1card">
+    <h2 class="q-title">שאלה 2</h2>
     <p class="q-text">כדי להגיע לריבוע התקול, השתמשתם בכפתורי כיוון. <strong>בכמה כיוונים שונים</strong> הייתם צריכים להשתמש כדי להגיע אליו?<br><span class="q-note">שימו לב, עליכם לחשוב על מספר הכיוונים המינימלי הדרוש.</span></p>
     <div class="opts" id="opts1"></div>
     <div class="fb" id="fb1"></div>
@@ -303,9 +313,9 @@
     </div>
   </section>
 
-  <!-- ===================== שאלה 2 ===================== -->
+  <!-- ===================== שאלה 3 ===================== -->
   <section class="card reveal" id="q2card">
-    <h2 class="q-title">שאלה 2</h2>
+    <h2 class="q-title">שאלה 3</h2>
     <p class="q-text">באיזו נקודה נמצא הזבוב?</p>
     <div class="opts" id="opts2"></div>
     <div class="fb" id="fb2"></div>
@@ -485,7 +495,7 @@
     banner.classList.add('show');
     playCorrect();
     setTimeout(function(){ document.getElementById('conceptA').classList.add('show'); },550);
-    setTimeout(function(){ revealCard('q1card'); },1350);
+    setTimeout(function(){ revealCard('qmCard'); },1350);
   }
 
   // pad + keyboard
@@ -546,7 +556,56 @@
     });
   }
 
-  // Question 1
+  // שאלה 1 - רב-ברירה מרובת תשובות עם משוב מיידי לכל תשובה (לפי נוסחי הלומדה)
+  (function(){
+    var options=[
+      {text:'הריבוע הכהה נמצא במשבצת החמישית מימין לנקודת ההתחלה, ובשורה הרביעית מלמטה.', correct:true,
+       fb:'מצוין! נתתם למחשב "כתובת" מדויקת בעזרת שני מספרים נפרדים - אחד לרוחב ואחד לגובה - וכך הוא יודע בדיוק לאיזו משבצת להגיע.'},
+      {text:'מתחילים במשבצת ההתחלה, זזים 4 משבצות ימינה ואחר כך 3 משבצות למעלה.', correct:true,
+       fb:'נכון! כשמתחילים במשבצת הראשונה וזזים 4 צעדים ימינה - מגיעים למשבצת החמישית, ועוד 3 צעדים למעלה - לשורה הרביעית. שימו לב: "להיות במקום החמישי" ו"לזוז 4 צעדים מהמקום הראשון" הם בדיוק אותו הדבר!'},
+      {text:'מספר אחד מספיק: 9 משבצות ('+L('5+4')+').', correct:false,
+       fb:'חיברתם את שני המספרים למספר אחד, אבל הלוח דו-ממדי: צריך מספר אחד לרוחב ומספר נפרד לגובה, אחרת המחשב לא יידע לאן לפנות.'},
+      {text:'הריבוע הכהה נמצא במשבצת הרביעית מימין, ובשורה החמישית מלמטה.', correct:false,
+       fb:'הפכתם בין הכיוונים. קודם מציינים את המיקום לרוחב (המשבצת החמישית מימין) ואחר כך לגובה (השורה הרביעית מלמטה).'}
+    ];
+    var data=shuffle(options.slice());
+    var cont=document.getElementById('optsM');
+    var fbEl=document.getElementById('fbM');
+    var found=0, done=false;
+    data.forEach(function(o,i){
+      var btn=document.createElement('button');
+      btn.className='opt';
+      btn.innerHTML='<span class="tag">'+LETTERS[i]+'</span><span>'+o.text+'</span>';
+      btn.addEventListener('click',function(){
+        if(done||btn.disabled) return;
+        btn.disabled=true;
+        if(o.correct){
+          found++;
+          playCorrect();
+          btn.classList.add('correct');
+          if(found===2){
+            done=true;
+            data.forEach(function(q){ q.el.disabled=true; if(!q.correct) q.el.classList.add('dim'); });
+            fbEl.className='fb ok show';
+            fbEl.innerHTML=o.fb+'<br><br><strong>מצאתם את שתי הדרכים הנכונות!</strong> שתיהן שקולות, ובשתיהן המחשב מקבל כתובת מדויקת משני מספרים נפרדים.';
+            setTimeout(function(){ revealCard('q1card'); },900);
+          }else{
+            fbEl.className='fb ok show';
+            fbEl.innerHTML=o.fb+'<br><br><strong>יפה!</strong> יש עוד דרך נכונה אחת - מצאו גם אותה.';
+          }
+        }else{
+          playWrong();
+          btn.classList.add('wrong');
+          fbEl.className='fb no show';
+          fbEl.innerHTML=o.fb+' נסו שוב.';
+        }
+      });
+      o.el=btn;
+      cont.appendChild(btn);
+    });
+  })();
+
+  // Question 2 (was Question 1)
   buildQuestion({
     container:document.getElementById('opts1'),
     fbEl:document.getElementById('fb1'),
@@ -736,9 +795,9 @@
       ctx.fillStyle='#3f3324'; ctx.font='600 24px Assistant, sans-serif';
       var lineRight=right-42;
       block.forEach(function(ln){
-        ln = ln.replace('(3,4)','\u2066(3,4)\u2069').replace('(4,3)','\u2066(4,3)\u2069')
-               .replace('(x,y)','\u2066(x,y)\u2069')
-               .replace('ציר x','ציר \u2066x\u2069').replace('ציר y','ציר \u2066y\u2069');
+        ln = ln.replace('(3,4)','⁦(3,4)⁩').replace('(4,3)','⁦(4,3)⁩')
+               .replace('(x,y)','⁦(x,y)⁩')
+               .replace('ציר x','ציר ⁦x⁩').replace('ציר y','ציר ⁦y⁩');
         ctx.fillText(ln, lineRight, y);
         y+=34;
       });
