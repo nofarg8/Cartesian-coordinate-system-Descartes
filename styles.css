@@ -137,6 +137,7 @@
   .q-text{font-size:15.5px;margin:0 0 14px;color:#4a3c2c}
   .q-text strong{color:var(--ink)}
   .q-note{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--accent)}
+  .q-note-big{font-size:17px;font-weight:800}
   .opts{display:flex;flex-direction:column;gap:10px}
   .opt{
     text-align:right;width:100%;border:1.5px solid #e2d2b3;background:#fff;

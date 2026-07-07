@@ -246,7 +246,7 @@
             setTimeout(function(){ revealCard('q1card'); },900);
           }else{
             fbEl.className='fb ok show';
-            fbEl.innerHTML=o.fb+'<br><br><strong>יפה!</strong> יש עוד דרך נכונה אחת - מצאו גם אותה.';
+            fbEl.innerHTML=o.fb+'<br><br><strong>יפה! נסו למצוא תשובה נכונה נוספת.</strong>';
           }
         }else{
           playWrong();
