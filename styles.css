@@ -116,6 +116,10 @@
   .dir:disabled{opacity:.45;cursor:default;box-shadow:none}
   .dir .ar{font-size:17px;line-height:1}
   .hint{font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .credit{
+    margin-top:28px;padding-top:14px;border-top:1px solid var(--line);
+    text-align:center;font-size:13px;color:var(--ink-soft);
+  }
 
   .banner{
     display:none;margin-top:16px;text-align:center;font-weight:700;color:var(--accent);

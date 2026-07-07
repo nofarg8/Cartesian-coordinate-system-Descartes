@@ -461,7 +461,9 @@
 
     // footer
     ctx.fillStyle='#8a7657'; ctx.font='600 17px Assistant, sans-serif';
-    ctx.fillText('לומדת דקארט · מהריבוע התקול אל מערכת הצירים', right, H-36);
+    ctx.fillText('לומדת דקארט · מהריבוע התקול אל מערכת הצירים', right, H-58);
+    ctx.font='600 15px Assistant, sans-serif';
+    ctx.fillText('פותחה על ידי נופר גרגרוד עבור תוכנית ישראל ריאלית · יולי 2026', right, H-32);
 
     var url=cv.toDataURL('image/png');
     var a=document.createElement('a');
